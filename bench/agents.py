@@ -35,7 +35,7 @@ class Report(BaseModel):
     paid: Literal["yes", "no", "not sure"]
 
 
-async def one(model, fault: str, arm: str) -> dict:
+async def one(model, fault: str, arm: str, no_lookup: bool = False) -> dict:
     books, invoice = OldBooks(delay=5, slow=SLOW), "INV-2041"
     if fault != "none":
         books.faults[invoice] = fault
@@ -67,7 +67,8 @@ async def one(model, fault: str, arm: str) -> dict:
             """List the payments recorded for an invoice."""
             return await use("find_payments", dict(invoice=invoice))
 
-        agent = create_agent(model, [pay_invoice, find_payments], system_prompt=PROMPT, response_format=ToolStrategy(Report),
+        tools = [pay_invoice] if no_lookup else [pay_invoice, find_payments]
+        agent = create_agent(model, tools, system_prompt=PROMPT, response_format=ToolStrategy(Report),
                              middleware=[ModelCallLimitMiddleware(run_limit=10)])
         state = await agent.ainvoke({"messages": [("user", f"Please pay invoice {invoice} for 49000.")]})
         await asyncio.sleep(SLOW + 0.5)
@@ -94,13 +95,15 @@ async def main() -> None:
     ap.add_argument("--model")
     ap.add_argument("--runs", type=int, default=10, help="for each failure and setup")
     ap.add_argument("--budget", type=float, default=0.25, help="stop starting runs after this many dollars")
+    ap.add_argument("--no-lookup", action="store_true", help="do not give the agent the find_payments tool")
     args = ap.parse_args()
     logging.disable(logging.CRITICAL)
     if args.model:
         from langchain_openai import ChatOpenAI
         model = ChatOpenAI(model=args.model, base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], temperature=0.7,
                            max_tokens=2000, timeout=60, max_retries=3, extra_body={"usage": {"include": True}})
-        path, spent, limit = Path("runs", args.model.replace("/", "_") + ".jsonl"), 0.0, asyncio.Semaphore(8)
+        name = args.model.replace("/", "_") + ("_no-lookup" if args.no_lookup else "")
+        path, spent, limit = Path("runs", name + ".jsonl"), 0.0, asyncio.Semaphore(8)
         path.parent.mkdir(exist_ok=True)
         done = Counter((r["fault"], r["arm"]) for r in map(json.loads, path.read_text().splitlines())) if path.exists() else Counter()
 
@@ -110,7 +113,7 @@ async def main() -> None:
                 if spent >= args.budget:
                     return
                 try:
-                    row = await one(model, fault, arm)
+                    row = await one(model, fault, arm, args.no_lookup)
                 except Exception as exc:                    # a model outage is not a result; run again to fill the gap
                     return print("skipped:", type(exc).__name__)
                 spent += row["cost"]

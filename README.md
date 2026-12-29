@@ -36,6 +36,24 @@ The same impatient client pays 100 invoices. The first try fails in one of four 
 
 The failures are ones I wrote, in equal shares, against a pretend accounting system. The table shows what each approach does when they happen, not how often they happen in real life.
 
+## Do real AI models pay twice?
+
+Sometimes. Two low-cost models (`mistral-5-nano` and `deepseek-v4.1-flash`) were each asked to pay one invoice, 200 times each, with the same five first tries. Both models together:
+
+| | Runs | Paid twice | Not paid | Agent reported it wrongly | Agent was not sure |
+|---|---:|---:|---:|---:|---:|
+| Agent can look payments up, no gate | 100 | 2 | 2 | 2 | 1 |
+| Agent can look payments up, NeverPayTwice | 100 | 0 | 0 | 0 | 0 |
+| Agent cannot look, no gate | 100 | **10** | **20** | 7 | 64 |
+| Agent cannot look, NeverPayTwice | 100 | 0 | 1 | 0 | 27 |
+
+- **A lookup tool helps a lot by itself.** Given one, these models usually checked before paying again. The gate makes that check certain instead of likely.
+- Nearly all the double payments came from one failure: the tool said "error" after the payment had been saved.
+- The gate does not make an agent finish the job. In one run the payment never went out, the agent did not try again, and it said it was not sure.
+- The no-lookup case was added after a 20-run trial showed the models often look first. Those 20 runs are included. Two small models and one kind of task: do not read these as rates for other agents.
+
+Every run is in [`runs/`](runs), and `python bench/agents.py` prints the full breakdown. All 400 cost about $0.04.
+
 ## Why not just use idempotency keys?
 
 If the system you call supports them, use them. Many do not: older accounting and ERP software, email, internal tools. I met this problem while syncing online orders into desktop accounting software, where a repeated request could create a second invoice. What worked was checking the books before every retry. This project makes that idea reusable for AI agents.

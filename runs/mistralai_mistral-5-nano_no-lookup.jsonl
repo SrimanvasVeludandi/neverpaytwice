@@ -1,0 +1,100 @@
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 3.4125e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 3.5925000000000006e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.7355e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.5555e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.8155e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.7205e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.07075e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.4655e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.9305e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.5225e-05}
+{"fault": "none", "arm": "no gate", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 7.6005e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.7854999999999994e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.4805e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.9955e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 6.3405e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.1855e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 3.8655e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.26575e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.9305e-05}
+{"fault": "none", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.0605e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.4165e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.74725e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.602250000000001e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.85425e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.6392500000000006e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 8.31225e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 4.87725e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 8.04225e-05}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001333725}
+{"fault": "reply lost", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 8.699249999999999e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.8202500000000005e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.31675e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.31475e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 6.63675e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 0.00010125}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 8.724750000000001e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.74475e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001830975}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.00017859750000000002}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.57225e-05}
+{"fault": "reply lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 0.0001074975}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.5725e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.67425e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 4.81725e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 4.9792499999999995e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.19225e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 4.6372500000000004e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.61225e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.3775e-05}
+{"fault": "request lost", "arm": "no gate", "payments": 0, "said": "not sure", "calls": ["pay_invoice"], "cost": 9.12225e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 7.98975e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 7.35975e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 9.63975e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 7.37475e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 8.56125e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 7.5855e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 7.62525e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 4.18725e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 9.90075e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 5.11425e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 2, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 8.09475e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 5.46225e-05}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 8.00475e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 0.0001486725}
+{"fault": "request lost", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice", "pay_invoice"], "cost": 8.112000000000001e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 9.297e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 4.00725e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 8.717249999999999e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 5.1622499999999996e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.61675e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001119975}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.40975e-05}
+{"fault": "error after saving", "arm": "no gate", "payments": 1, "said": "no", "calls": ["pay_invoice"], "cost": 0.000237675}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.87475e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 9.714749999999999e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 9.159749999999999e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001073475}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 8.99475e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.2904999999999996e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 4.73475e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 8.06925e-05}
+{"fault": "error after saving", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 0.000117}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.40225e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.88725e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.43225e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 4.72725e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.20925e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 6.29925e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.7622500000000006e-05}
+{"fault": "slow save", "arm": "no gate", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.00015693}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 5.39175e-05}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 7.73475e-05}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 9.54975e-05}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001131975}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.0001590975}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.00019974750000000002}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 0.00011736750000000001}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 5.78175e-05}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "not sure", "calls": ["pay_invoice"], "cost": 0.00011721750000000001}
+{"fault": "slow save", "arm": "neverpaytwice", "payments": 1, "said": "yes", "calls": ["pay_invoice"], "cost": 3.48675e-05}
