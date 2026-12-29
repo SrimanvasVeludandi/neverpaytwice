@@ -48,7 +48,7 @@ Sometimes. Two low-cost models (`mistral-5-nano` and `deepseek-v4.1-flash`) were
 | Agent cannot look, NeverPayTwice | 100 | 0 | 1 | 0 | 27 |
 
 - **A lookup tool helps a lot by itself.** Given one, these models usually checked before paying again. The gate makes that check certain instead of likely.
-- Nearly all the double payments came from one failure: the tool said "error" after the payment had been saved.
+- All 12 double payments came from one failure: the tool said "error" after the payment had been saved.
 - The gate does not make an agent finish the job. In one run the payment never went out, the agent did not try again, and it said it was not sure.
 - The no-lookup case was added after a 20-run trial showed the models often look first. Those 20 runs are included. Two small models and one kind of task: do not read these as rates for other agents.
 
