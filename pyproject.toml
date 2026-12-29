@@ -1,0 +1,30 @@
+[project]
+name = "neverpaytwice"
+version = "0.1.0"
+description = "A gate between AI agents and business systems: no action runs twice, risky ones wait for a person."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["mcp>=2.4,<3", "pyyaml", "uvicorn", "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"]
+
+[project.optional-dependencies]
+bench = ["langchain", "langchain-openai"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+neverpaytwice = "neverpaytwice.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["neverpaytwice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 150
+lint.select = ["E", "F", "B", "I", "UP", "ASYNC"]
+lint.per-file-ignores = {"bench/*" = ["ASYNC240"]}

@@ -1,0 +1,14 @@
+upstream: http://books:9000/mcp        # or {command: python, args: [my_server.py]}
+ledger: /data/neverpaytwice.db
+timeout: 10                            # seconds to wait for a reply
+settle: 2                              # then wait this long before believing "not found"
+
+reads: [find_payments]                 # passed straight through
+writes:                                # anything not listed here is blocked
+  pay_invoice:
+    same: [invoice]                    # same invoice = same payment, whatever else changes
+    approve_over: {amount: 50000}      # larger ones wait for a person
+    look:                              # how to find out whether it really happened
+      tool: find_payments
+      arguments: {invoice: $invoice}
+      match: {invoice: $invoice, amount: $amount}

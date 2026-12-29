@@ -1,0 +1,60 @@
+# kubectl create secret generic neverpaytwice --from-literal=key=<16+ characters>, then kubectl apply -f k8s/
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: neverpaytwice}
+data:
+  gate.yaml: |
+    upstream: http://books:9000/mcp
+    ledger: /data/neverpaytwice.db
+    timeout: 10
+    settle: 2
+    reads: [find_payments]
+    writes:
+      pay_invoice:
+        same: [invoice]
+        approve_over: {amount: 50000}
+        look:
+          tool: find_payments
+          arguments: {invoice: $invoice}
+          match: {invoice: $invoice, amount: $amount}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: neverpaytwice}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: neverpaytwice}
+spec:
+  replicas: 1                      # one gate per ledger file
+  strategy: {type: Recreate}       # so an update never runs two at once
+  selector: {matchLabels: {app: neverpaytwice}}
+  template:
+    metadata: {labels: {app: neverpaytwice}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: gate
+          image: neverpaytwice:local
+          args: [neverpaytwice, run, /config/gate.yaml, --http, "0.0.0.0:8080"]
+          env:
+            - name: NEVERPAYTWICE_KEY
+              valueFrom: {secretKeyRef: {name: neverpaytwice, key: key}}
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 3}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, initialDelaySeconds: 10}
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {memory: 256Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: ledger, mountPath: /data}, {name: config, mountPath: /config}]
+      volumes:
+        - {name: ledger, persistentVolumeClaim: {claimName: neverpaytwice}}
+        - {name: config, configMap: {name: neverpaytwice}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: neverpaytwice}
+spec: {selector: {app: neverpaytwice}, ports: [{port: 8080}]}

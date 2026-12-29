@@ -1,0 +1,43 @@
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  test:
+    strategy: {matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - run: neverpaytwice demo
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: helm/kind-action@v1
+        with: {cluster_name: ci}
+      - run: |
+          docker build -t neverpaytwice:local .
+          kind load docker-image neverpaytwice:local --name ci
+          pip install .
+          echo "NEVERPAYTWICE_KEY=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - run: |
+          kubectl create secret generic neverpaytwice --from-literal=key="$NEVERPAYTWICE_KEY"
+          kubectl apply -f k8s/
+          kubectl rollout status deploy/books --timeout=90s
+          kubectl rollout status deploy/neverpaytwice --timeout=120s
+          kubectl port-forward svc/neverpaytwice 8080:8080 &
+          sleep 3
+          python examples/smoke.py http://localhost:8080
+      - name: The ledger survives a restart
+        run: |
+          kubectl rollout restart deploy/neverpaytwice && kubectl rollout status deploy/neverpaytwice --timeout=120s
+          kubectl exec deploy/neverpaytwice -- neverpaytwice list --ledger /data/neverpaytwice.db | tee list.txt
+          grep -q "done.*INV-LOST" list.txt && grep -q "waiting.*INV-BIG" list.txt
+      - if: failure()
+        run: kubectl get pods; kubectl logs deploy/neverpaytwice; kubectl logs deploy/books

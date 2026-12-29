@@ -1,0 +1,19 @@
+# NEVERPAYTWICE_KEY=choose-a-long-secret docker compose up --build     traces: http://localhost:16686
+services:
+  books:
+    build: .
+    command: python examples/books_server.py 9000
+  gate:
+    build: .
+    depends_on: [books]
+    restart: on-failure
+    environment:
+      NEVERPAYTWICE_KEY: ${NEVERPAYTWICE_KEY:?set a key of 16 characters or more}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://traces:4318
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: [ledger:/data]
+  traces:
+    image: jaegertracing/jaeger:2.11.0
+    ports: ["127.0.0.1:16686:16686"]
+volumes:
+  ledger:
